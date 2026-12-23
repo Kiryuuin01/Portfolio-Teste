@@ -52,7 +52,12 @@ nav a:hover{color:var(--text)}
 .btn:hover{border-color:var(--accent)}
 
 section{padding:64px 0 0}
-h2{text-align:center;font-size:clamp(32px,4.5vw,42px);font-weight:800;letter-spacing:-.025em;margin:0 0 24px}\n#work,#shorts{padding-top:48px}\n#work h2,#shorts h2{text-align:center;margin-bottom:18px}\n.section-kicker{text-align:center;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.22em;margin:0 0 18px}
+h2{text-align:center;font-size:clamp(32px,4.5vw,42px);font-weight:800;letter-spacing:-.025em;margin:0 0 24px;color:#737b87;text-shadow:0 2px 8px rgba(0,0,0,.22);filter:blur(.12px)}
+html[data-theme="light"] h2{color:#687180;text-shadow:0 2px 8px rgba(40,48,60,.10)}
+#work,#shorts{padding-top:48px}
+#work h2,#shorts h2{text-align:center;margin-bottom:18px}
+.section-kicker{text-align:center;color:#737b87;font-size:clamp(32px,4.5vw,42px);font-weight:800;letter-spacing:-.025em;margin:0 0 24px;text-shadow:0 2px 8px rgba(0,0,0,.22);filter:blur(.12px)}
+html[data-theme="light"] .section-kicker{color:#687180;text-shadow:0 2px 8px rgba(40,48,60,.10)}
 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:min(1520px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
 .card{display:block;min-width:0;transition:transform .28s ease}
@@ -88,7 +93,10 @@ h2{text-align:center;font-size:clamp(32px,4.5vw,42px);font-weight:800;letter-spa
 
 .links{display:flex;flex-wrap:wrap;gap:12px}
 .contact-link{display:inline-flex;align-items:center;gap:11px}
-.contact-icon{width:36px;height:36px;display:inline-grid;place-items:center;flex:none;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f0f2f5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.16)}\n.contact-icon.email{color:#4285f4;background:linear-gradient(145deg,rgba(66,133,244,.18),rgba(234,67,53,.12))}\n.contact-icon.twitter{color:#fff;background:linear-gradient(145deg,#30343b,#17191e)}\n.contact-icon.discord{color:#fff;background:linear-gradient(145deg,#7289da,#5865f2);border-color:rgba(160,174,255,.5)}
+.contact-icon{width:36px;height:36px;display:inline-grid;place-items:center;flex:none;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f0f2f5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.contact-icon.email{color:#fff;background:linear-gradient(145deg,#4285f4,#34a853);border-color:rgba(255,255,255,.3)}
+.contact-icon.twitter{color:#fff;background:#000;border-color:#444}
+.contact-icon.discord{color:#fff;background:#5865f2;border-color:#7987ff}
 .contact-icon svg{width:19px;height:19px;display:block;fill:currentColor}
 .contact-icon.yt{font-size:13px;font-weight:800;letter-spacing:-.06em;border-radius:8px;width:36px;height:36px;background:linear-gradient(145deg,#ff4545,#cc0000);border:1px solid rgba(255,100,100,.55);color:#fff}
 .modal{position:fixed;inset:0;background:rgba(5,8,14,.9);display:grid;place-items:center;padding:24px;z-index:50}
@@ -122,9 +130,15 @@ h2{font-size:clamp(36px,4.8vw,46px);margin-bottom:32px}
 .svc p{font-size:18px}
 .tool-item{font-size:17px}
 footer{font-size:15px}
-#shortsGrid .thumb{aspect-ratio:9/16;width:min(160px,100%)}
-#grid:has(> .card:only-child),#shortsGrid:has(> .card:only-child){grid-template-columns:minmax(0,320px);justify-content:center;margin-inline:auto}\n#shortsGrid:has(> .card:only-child) .thumb{margin-inline:auto}\n#shortsGrid:has(> .card:only-child) .card h3,#shortsGrid:has(> .card:only-child) .card p{text-align:center}
-.frame.short{aspect-ratio:9/16;width:min(210px,100%);height:auto;margin:0 auto}
+#shortsGrid .thumb{aspect-ratio:9/16;width:min(208px,100%)}
+#grid:has(> .card:only-child),#shortsGrid:has(> .card:only-child){grid-template-columns:minmax(0,1fr);justify-content:center;justify-items:center;margin-inline:auto}
+#grid:has(> .card:only-child) .card{width:min(100%,480px)}
+#shortsGrid:has(> .card:only-child) .card{width:min(208px,100%)}
+#shortsGrid:has(> .card:only-child) .thumb{width:100%;margin-inline:auto}
+#shortsGrid:has(> .card:only-child) .thumb-meta{left:8px;right:8px;gap:5px}
+#shortsGrid:has(> .card:only-child) .thumb-tag,#shortsGrid:has(> .card:only-child) .thumb-watch{padding:5px 7px;letter-spacing:.10em;font-size:8px;white-space:nowrap}
+#shortsGrid:has(> .card:only-child) .card h3,#shortsGrid:has(> .card:only-child) .card p{text-align:center}
+.frame.short{aspect-ratio:9/16;width:min(273px,100%);height:auto;margin:0 auto}
 @media(max-width:900px){.grid{width:100%}}
 @media(max-width:600px){.grid{width:100%}}
 
@@ -148,7 +162,7 @@ footer{font-size:15px}
 
   <section id="work" class="reveal">
     <h2>Works</h2>
-    <div class="section-kicker">LONG-FORM</div>
+    <h2 class="section-kicker">Long-Form</h2>
     <div class="grid" id="grid"></div>
   </section>
 
