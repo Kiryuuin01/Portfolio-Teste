@@ -10,19 +10,19 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0b1019; --surface:#111826; --line:#1e2839; --text:#eef2f8; --muted:#8c98ad; --accent:#b34cff;
+  --bg:#17191e; --surface:#202329; --line:#343943; --text:#f2f4f7; --muted:#a3aab6; --accent:#b34cff;
   --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}\nhtml[data-theme="light"]{color-scheme:light;--bg:#fff;--surface:#f7f8fa;--line:#e2e5ea;--text:#20242b;--muted:#687180;--accent:#8c35c7}\nhtml[data-theme="dark"]{color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font);position:relative;isolation:isolate}\nbody::before,body::after{content:"";position:fixed;top:0;bottom:0;width:max(0px,calc((100vw - 1320px)/2));z-index:-1;pointer-events:none;background:rgba(0,0,0,.48);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}\nbody::before{left:0}body::after{right:0}\nhtml[data-theme="light"] body::before,html[data-theme="light"] body::after{background:rgba(235,238,243,.78)}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
 nav b{font-weight:800;letter-spacing:-.01em;font-size:18px}
-nav div{display:flex;gap:26px;color:var(--muted);font-size:16px}
+nav div{display:flex;gap:26px;color:var(--muted);font-size:16px;align-items:center}\n.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 14px;font:600 14px var(--font);cursor:pointer;transition:background .2s,border-color .2s}\n.theme-toggle:hover{border-color:var(--accent)}
 nav a:hover{color:var(--text)}
 
 .hero{padding:88px 0 24px}
@@ -121,7 +121,7 @@ footer{font-size:15px}
 <div class="wrap">
   <nav>
     <b>Kiryuuin</b>
-    <div><a href="#work">Work</a><a href="#shorts">Shorts</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+    <div><a href="#work">Work</a><a href="#shorts">Shorts</a><a href="#services">Services</a><a href="#contact">Contact</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">☀ Light</button></div>
   </nav>
 
   <header class="hero">
@@ -158,7 +158,7 @@ footer{font-size:15px}
     <div class="links">
       <button class="btn main" id="showEmail" type="button">Email</button>
       <a class="btn" href="https://x.com/kiry_editor" target="_blank" rel="noopener">Twitter</a>
-      <a class="btn" href="https://discord.com/users/375712869830098946" target="_blank" rel="noopener">Discord</a>
+      <a class="btn" href="https://discord.com/users/375712869830098946" target="_blank" rel="noopener">Discord</a>\n      <a class="btn" href="https://ytjobs.co/talent/profile/686401?r=895" target="_blank" rel="noopener">YT Jobs</a>
     </div>
   </section>
 
@@ -189,7 +189,7 @@ footer{font-size:15px}
 var PROJECTS = [
  {t:"Video title 1",g:"Long-form",u:"https://youtu.be/2o_nhjaXMBI",c:["#12274d","#1d4a8a"]},
  {t:"Video title 2",g:"Long-form",u:"https://www.youtube.com/watch?v=SgU_eaM0tkw",c:["#0f2f3d","#1b5870"]},
- {t:"Video title 3",g:"Long-form",u:"https://youtu.be/sps2PdL2Tk4",c:["#17243d","#315b8a"]},
+ {t:"Modern Warfare 2019",g:"Long-form",u:"https://youtu.be/sps2PdL2Tk4",img:"assets/modern-warfare-2019.jpg",c:["#17243d","#315b8a"]},
  {t:"Video title 4",g:"Long-form",u:"https://youtu.be/SkywvcGOHqY",c:["#17243d","#315b8a"]}
 ];
 var SHORTS=[{t:"Short 1",g:"Shorts",u:"https://youtube.com/shorts/moafGsYjRBU",c:["#24153d","#67358a"]}];
@@ -210,7 +210,7 @@ function renderProjects(items,targetId){
   target.appendChild(a);
  });
 }
-renderProjects(PROJECTS,"grid");renderProjects(SHORTS,"shortsGrid");
+renderProjects(PROJECTS,"grid");renderProjects(SHORTS,"shortsGrid");\n(function(){var root=document.documentElement,btn=document.getElementById("themeToggle");var saved="dark";try{saved=localStorage.getItem("kiryuuin-theme")||"dark"}catch(e){}function setTheme(theme){root.setAttribute("data-theme",theme);btn.textContent=theme==="dark"?"☀ Light":"☾ Dark";btn.setAttribute("aria-label",theme==="dark"?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("kiryuuin-theme",theme)}catch(e){}}setTheme(saved==="light"?"light":"dark");btn.addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark")})})();
 var modal = document.getElementById("modal"), frame = document.getElementById("frame");
 function openVideo(id, url, isShort){
   frame.classList.toggle("short",!!isShort);
