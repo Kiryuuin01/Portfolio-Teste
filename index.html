@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiryuuin | Gaming Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1019; --surface:#111826; --line:#1e2839; --text:#eef2f8; --muted:#8c98ad; --accent:#b34cff;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav b{font-weight:800;letter-spacing:-.01em;font-size:18px}
+nav div{display:flex;gap:26px;color:var(--muted);font-size:16px}
+nav a:hover{color:var(--text)}
+
+.hero{padding:88px 0 24px}
+.hero h1,.hero p,.hero .btns{opacity:0;transform:translateY(18px);animation:heroIn .7s cubic-bezier(.2,.7,.2,1) forwards}
+.hero p{animation-delay:.12s}
+.hero .btns{animation-delay:.22s}
+@keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .hero h1,.hero p,.hero .btns,.reveal{opacity:1;transform:none}
+}
+.hero h1{font-family:'Space Grotesk',var(--font);font-size:clamp(40px,8vw,84px);line-height:1.02;font-weight:700;letter-spacing:-.045em;margin:0;max-width:14ch;text-shadow:0 3px 14px rgba(35,126,255,.58),0 0 38px rgba(35,126,255,.32)}
+.hero p{max-width:50ch;color:var(--muted);font-size:18px;margin:22px 0 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{padding:13px 24px;border-radius:10px;font-weight:600;font-size:16px;border:1px solid var(--line);transition:border-color .2s}
+.btn.main{background:#7026a6;border:1px solid #000;color:#fff}.btn.main:hover{border-color:#000}
+.btn:hover{border-color:var(--accent)}
+
+section{padding:64px 0 0}
+h2{text-align:left;font-size:clamp(32px,4.5vw,42px);font-weight:800;letter-spacing:-.025em;margin:0 0 28px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:min(1520px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
+.card{display:block;min-width:0;transition:transform .28s ease}
+.thumb{aspect-ratio:16/9;border-radius:16px;border:1px solid rgba(155,137,190,.32);position:relative;overflow:hidden;transition:border-color .28s ease,box-shadow .28s ease,transform .28s ease;background-size:cover;background-position:center;background-color:#171321}
+.card:hover{transform:translateY(-5px)}
+.card:hover .thumb{border-color:var(--accent);box-shadow:0 14px 38px rgba(0,0,0,.32),0 0 0 1px rgba(179,76,255,.16)}
+.card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.02) 38%,rgba(5,8,14,.62) 100%);pointer-events:none;z-index:1}
+.thumb-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.card:hover .thumb-image{transform:scale(1.035)}
+.play-button{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;background:rgba(16,13,23,.68);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);z-index:2;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.play-button svg{width:21px;height:21px;fill:#fff;margin-left:3px}
+.card:hover .play-button{transform:scale(1.09);background:var(--accent);border-color:rgba(255,255,255,.45)}
+.thumb-meta{position:absolute;left:12px;right:12px;bottom:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:3}
+.thumb-tag,.thumb-watch{display:inline-flex;align-items:center;gap:7px;min-height:25px;padding:5px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(9,10,16,.72);backdrop-filter:blur(8px);color:#fff;font-size:9px;font-weight:700;letter-spacing:.18em;line-height:1;text-transform:uppercase}
+.thumb-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px var(--accent)}
+.thumb-watch{color:rgba(255,255,255,.9);font-size:9px;letter-spacing:.15em}
+.card h3{text-align:left;font-size:18px;font-weight:600;margin:13px 0 0;transition:color .2s ease}
+.card:hover h3{color:#fff}
+.card p{font-size:14px;color:var(--muted);margin:2px 0 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100vw - 40px)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;width:calc(100vw - 32px);gap:18px}.thumb{border-radius:14px}.play-button{width:56px;height:56px;margin:-28px 0 0 -28px}}
+
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px}
+.svc h3{margin:0 0 8px;font-size:20px;font-weight:600}
+.svc p{margin:0;color:var(--muted);font-size:17px}
+
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.tool-item{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:16px;color:var(--muted);background:var(--surface)}
+.tool-logo{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;font-size:17px;font-weight:800;letter-spacing:-.06em;line-height:1}
+.tool-logo.premiere{color:#aaa2ff;background:linear-gradient(145deg,#29234f,#17142d);border:1px solid #6258c9}
+.tool-logo.aftereffects{color:#d8a0ff;background:linear-gradient(145deg,#3a2051,#1b142d);border:1px solid #8b4ec0}
+
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.modal{position:fixed;inset:0;background:rgba(5,8,14,.9);display:grid;place-items:center;padding:24px;z-index:50}
+.modal[hidden]{display:none}
+.box{width:min(960px,100%)}
+.email-box{width:min(440px,100%);padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.email-box h2{font-size:22px;margin:0 0 14px}.email-address{padding:13px 14px;border:1px solid var(--line);border-radius:9px;color:var(--text);background:var(--bg);overflow-wrap:anywhere;margin:0 0 16px}.email-actions{display:flex;gap:10px;flex-wrap:wrap}.email-actions .btn{font:600 15px var(--font);cursor:pointer;background:transparent;color:var(--text)}.email-actions .btn.main{background:#7026a6;border:1px solid #000;color:#fff}.email-actions .btn.main:hover{border-color:#000}.copy-status{min-height:22px;margin:10px 0 0;color:var(--muted);font-size:13px}
+.frame{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.frame iframe{width:100%;height:100%;border:0}
+.frame.short{aspect-ratio:9/16;width:min(380px,100%);margin:0 auto}
+.bar{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px;color:var(--muted)}
+.bar button{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+.bar a:hover{color:var(--text)}
+footer{margin-top:96px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <b>Kiryuuin</b>
+    <div><a href="#work">Work</a><a href="#shorts">Shorts</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <header class="hero">
+    <h1>Gaming Video Editor</h1>
+    <p>I’m Kiryuuin. I edit gameplay videos, highlights and Shorts for YouTube and Twitch creators.</p>
+    <div class="btns">
+      <a class="btn main" href="#work">View my work</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <section id="work" class="reveal">
+    <h2>Work</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="shorts" class="reveal"><h2>Shorts</h2><div class="grid" id="shortsGrid"></div></section>
+
+  <section id="services" class="reveal">
+    <h2>Services</h2>
+    <div class="services">
+      <div class="svc"><h3>Long-form gameplay</h3><p>Full YouTube videos with cuts, sound design and effects.</p></div>
+      <div class="svc"><h3>Highlights</h3><p>The best moments from your streams and matches.</p></div>
+      <div class="svc"><h3>YouTube Shorts</h3><p>Vertical 9:16 edits for Shorts, TikTok and Reels.</p></div>
+    </div>
+    <div class="tools">
+      <div class="tool-item"><span class="tool-logo premiere" aria-hidden="true">Pr</span><span>Adobe Premiere Pro</span></div>
+      <div class="tool-item"><span class="tool-logo aftereffects" aria-hidden="true">Ae</span><span>Adobe After Effects</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <div class="links">
+      <button class="btn main" id="showEmail" type="button">Email</button>
+      <a class="btn" href="https://x.com/kiry_editor" target="_blank" rel="noopener">Twitter</a>
+      <a class="btn" href="https://discord.com/users/375712869830098946" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kiryuuin</footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <div class="frame" id="frame"></div>
+    <div class="bar"><a id="ytlink" href="#" target="_blank" rel="noopener">Open on YouTube</a><button id="close" type="button">Close</button></div>
+  </div>
+</div>
+
+
+<div class="modal" id="emailModal" hidden>
+  <div class="email-box" role="dialog" aria-modal="true" aria-labelledby="emailTitle">
+    <h2 id="emailTitle">Contact by email</h2>
+    <p class="email-address" id="emailAddress">kiry.editor@gmail.com</p>
+    <div class="email-actions">
+      <button class="btn main" id="copyEmail" type="button">Copy email</button>
+      <button class="btn" id="closeEmail" type="button">Close</button>
+    </div>
+    <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+var PROJECTS = [
+ {t:"Video title 1",g:"Long-form",u:"https://youtu.be/2o_nhjaXMBI",c:["#12274d","#1d4a8a"]},
+ {t:"Video title 2",g:"Long-form",u:"https://www.youtube.com/watch?v=SgU_eaM0tkw",c:["#0f2f3d","#1b5870"]},
+ {t:"Video title 3",g:"Long-form",u:"https://youtu.be/sps2PdL2Tk4",c:["#17243d","#315b8a"]},
+ {t:"Video title 4",g:"Long-form",u:"https://youtu.be/SkywvcGOHqY",c:["#17243d","#315b8a"]}
+];
+var SHORTS=[{t:"Short 1",g:"Shorts",u:"https://youtube.com/shorts/moafGsYjRBU",c:["#24153d","#67358a"]}];
+function renderProjects(items,targetId){
+ var target=document.getElementById(targetId);
+ items.forEach(function(p){
+  var a=document.createElement("a");a.className="card";a.href=p.u;a.target="_blank";a.rel="noopener";
+  var m=p.u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/), thumbImage="";
+  var style="background:linear-gradient(135deg,"+p.c[0]+","+p.c[1]+")";
+  if(p.img)thumbImage='<img class="thumb-image" src="'+encodeURI(p.img)+'" alt="" loading="eager">';
+  else if(m){var id=m[1],fb=["sddefault","hqdefault","mqdefault","default"].map(function(q){return "https://i.ytimg.com/vi/"+id+"/"+q+".jpg"}).join("|");
+   thumbImage='<img class="thumb-image" src="https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg" data-fallbacks="'+fb+'" onerror="var n=this.dataset.fallbacks.split(\'|\');if(n.length){this.src=n.shift();this.dataset.fallbacks=n.join(\'|\')}else{this.style.display=\'none\'}" alt="" loading="eager">';
+  }
+  a.innerHTML='<div class="thumb" style="'+style+'">'+thumbImage+'<span class="play-button" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="thumb-meta"><span class="thumb-tag">'+p.g+'</span><span class="thumb-watch">WATCH ↗</span></span></div><h3></h3><p></p>';
+  var title=a.querySelector("h3");title.textContent=p.t;a.querySelector("p").textContent=p.g;
+  if(m)fetch("https://www.youtube.com/oembed?url="+encodeURIComponent(p.u)+"&format=json",{credentials:"omit"}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(d){if(d.title)title.textContent=d.title}).catch(function(){});
+  a.addEventListener("click",function(ev){var v=p.u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);if(!v)return;ev.preventDefault();openVideo(v[1],p.u,p.g==="Shorts")});
+  target.appendChild(a);
+ });
+}
+renderProjects(PROJECTS,"grid");renderProjects(SHORTS,"shortsGrid");
+var modal = document.getElementById("modal"), frame = document.getElementById("frame");
+function openVideo(id, url, isShort){
+  frame.classList.toggle("short",!!isShort);
+  frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Video player" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+  document.getElementById("ytlink").href = url;
+  modal.hidden = false;
+  document.getElementById("close").focus();
+}
+function closeVideo(){ modal.hidden = true; frame.innerHTML = ""; frame.classList.remove("short"); }
+document.getElementById("close").addEventListener("click", closeVideo);
+modal.addEventListener("click", function(e){ if(e.target === modal) closeVideo(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !modal.hidden) closeVideo(); });
+
+
+
+var emailModal = document.getElementById("emailModal");
+var showEmail = document.getElementById("showEmail");
+var closeEmail = document.getElementById("closeEmail");
+var copyEmail = document.getElementById("copyEmail");
+var copyStatus = document.getElementById("copyStatus");
+showEmail.addEventListener("click", function(){
+  emailModal.hidden = false;
+  copyStatus.textContent = "";
+  copyEmail.focus();
+});
+function hideEmail(){ emailModal.hidden = true; showEmail.focus(); }
+closeEmail.addEventListener("click", hideEmail);
+emailModal.addEventListener("click", function(e){ if(e.target === emailModal) hideEmail(); });
+copyEmail.addEventListener("click", async function(){
+  var address = "kiry.editor@gmail.com";
+  try {
+    await navigator.clipboard.writeText(address);
+    copyStatus.textContent = "Email copied.";
+  } catch (err) {
+    copyStatus.textContent = "Select and copy the email address above.";
+  }
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && !emailModal.hidden) hideEmail();
+});
+
+</script>
+<!-- Netlify Git connection test: harmless HTML comment -->
+</body>
+</html>
