@@ -197,7 +197,7 @@ footer{font-size:15px}
 var PROJECTS = [
  {t:"Video title 1",g:"Long-form",u:"https://youtu.be/2o_nhjaXMBI",c:["#12274d","#1d4a8a"]},
  {t:"Video title 2",g:"Long-form",u:"https://www.youtube.com/watch?v=SgU_eaM0tkw",c:["#0f2f3d","#1b5870"]},
- {t:"Modern Warfare 2019",g:"Long-form",u:"https://youtu.be/sps2PdL2Tk4",img:"assets/modern-warfare-2019.jpg",c:["#17243d","#315b8a"]},
+ {t:"Modern Warfare 2019",g:"Long-form",u:"https://youtu.be/sps2PdL2Tk4",thumb:"https://i.ytimg.com/vi/sps2PdL2Tk4/maxresdefault.jpg",c:["#17243d","#315b8a"]},
  {t:"Video title 4",g:"Long-form",u:"https://youtu.be/SkywvcGOHqY",c:["#17243d","#315b8a"]}
 ];
 var SHORTS=[{t:"Short 1",g:"Shorts",u:"https://youtube.com/shorts/moafGsYjRBU",c:["#24153d","#67358a"]}];
@@ -207,7 +207,7 @@ function renderProjects(items,targetId){
   var a=document.createElement("a");a.className="card";a.href=p.u;a.target="_blank";a.rel="noopener";
   var m=p.u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/), thumbImage="";
   var style="background:linear-gradient(135deg,"+p.c[0]+","+p.c[1]+")";
-  if(p.img)thumbImage='<img class="thumb-image" src="'+encodeURI(p.img)+'" alt="" loading="eager">';
+  if(p.thumb)thumbImage='<img class="thumb-image" src="'+p.thumb+'" alt="" loading="eager" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/sps2PdL2Tk4/hqdefault.jpg\'">';
   else if(m){var id=m[1],fb=["sddefault","hqdefault","mqdefault","default"].map(function(q){return "https://i.ytimg.com/vi/"+id+"/"+q+".jpg"}).join("|");
    thumbImage='<img class="thumb-image" src="https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg" data-fallbacks="'+fb+'" onerror="var n=this.dataset.fallbacks.split(\'|\');if(n.length){this.src=n.shift();this.dataset.fallbacks=n.join(\'|\')}else{this.style.display=\'none\'}" alt="" loading="eager">';
   }
