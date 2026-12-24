@@ -155,6 +155,34 @@ footer{font-size:15px}
 @media(max-width:900px){.grid{width:100%}}
 @media(max-width:600px){.grid{width:100%}}
 
+
+/* Requested Long-Form layout and rounded cards */
+#grid{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:32px!important;
+  width:100%!important;
+  margin:0 auto!important;
+  left:auto!important;
+  transform:none!important;
+}
+#grid>.card{
+  display:block!important;
+  width:min(100%,790px)!important;
+  max-width:790px!important;
+}
+#grid .thumb{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:22px!important;
+  overflow:hidden;
+}
+#grid .thumb-image{border-radius:21px}
+#shortsGrid .thumb{border-radius:22px!important}
+.svc{border-radius:22px!important}
+
 </style>
 </head>
 <body>
@@ -232,7 +260,7 @@ footer{font-size:15px}
 var PROJECTS = [
  {t:"Video title 1",g:"Long-form",u:"https://youtu.be/2o_nhjaXMBI",c:["#12274d","#1d4a8a"]},
  {t:"Video title 2",g:"Long-form",u:"https://www.youtube.com/watch?v=SgU_eaM0tkw",c:["#0f2f3d","#1b5870"]},
- {t:"Modern Warfare 2019",g:"Long-form",u:"https://youtu.be/sps2PdL2Tk4",thumb:"https://raw.githubusercontent.com/Kiryuuin01/Portfolio-Teste/main/cod-modern-warfare-ghost.webp",c:["#17243d","#315b8a"]},
+ {t:"Modern Warfare 2019",g:"Long-form",u:"https://youtu.be/sps2PdL2Tk4",thumb:"https://raw.githubusercontent.com/Kiryuuin01/Portfolio-Teste/main/assets/cod-modern-warfare-ghost.jpg",c:["#17243d","#315b8a"]},
  {t:"Video title 4",g:"Long-form",u:"https://youtu.be/SkywvcGOHqY",c:["#17243d","#315b8a"]}
 ];
 var SHORTS=[{t:"Short 1",g:"Shorts",u:"https://youtube.com/shorts/moafGsYjRBU",c:["#24153d","#67358a"]}];
