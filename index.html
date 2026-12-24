@@ -243,6 +243,65 @@ html[data-theme="light"] #shortsGrid .thumb{
     0 0 48px rgba(115,150,210,.09)!important;
 }
 
+
+/* Flashlight-style backlight: broad, soft light behind the elements */
+.hero h1{
+  position:relative!important;
+  isolation:isolate;
+  z-index:0;
+  text-shadow:0 0 18px rgba(190,215,255,.30),0 0 38px rgba(160,190,255,.20)!important;
+}
+.hero h1::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:-18%;right:-18%;
+  top:-55%;bottom:-55%;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 52%,
+    rgba(195,215,255,.38) 0%,
+    rgba(155,185,255,.24) 24%,
+    rgba(125,155,235,.13) 48%,
+    rgba(100,130,210,.055) 66%,
+    transparent 82%);
+  filter:blur(28px);
+  opacity:1;
+}
+html[data-theme="light"] .hero h1::before{
+  background:radial-gradient(ellipse at 50% 52%,
+    rgba(95,130,195,.26) 0%,
+    rgba(115,150,215,.17) 26%,
+    rgba(125,155,210,.09) 50%,
+    transparent 80%);
+}
+#grid>.card,#shortsGrid>.card{
+  position:relative;
+  isolation:isolate;
+}
+#grid>.card::before,#shortsGrid>.card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-34px -42px;
+  border-radius:38px;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,
+    rgba(145,180,255,.25) 0%,
+    rgba(125,160,245,.16) 34%,
+    rgba(100,135,220,.08) 58%,
+    transparent 78%);
+  filter:blur(30px);
+  opacity:1;
+}
+html[data-theme="light"] #grid>.card::before,
+html[data-theme="light"] #shortsGrid>.card::before{
+  background:radial-gradient(ellipse at 50% 50%,
+    rgba(100,135,200,.19) 0%,
+    rgba(120,150,210,.12) 35%,
+    rgba(135,160,210,.06) 60%,
+    transparent 78%);
+}
+
 </style>
 </head>
 <body>
