@@ -198,6 +198,51 @@ html[data-theme="light"] #shortsGrid .thumb{
   box-shadow:0 0 18px rgba(100,115,140,.12),0 0 34px rgba(100,115,140,.07);
 }
 
+
+/* Make the requested backlight visibly noticeable */
+.hero h1{
+  position:relative;
+  isolation:isolate;
+  text-shadow:
+    0 0 5px rgba(225,235,255,.42),
+    0 0 14px rgba(180,205,255,.34),
+    0 0 30px rgba(150,180,245,.22),
+    0 0 52px rgba(130,160,230,.13)!important;
+}
+.hero h1::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:12%;right:12%;top:18%;bottom:8%;
+  background:radial-gradient(ellipse at center,rgba(155,185,255,.22) 0%,rgba(125,155,225,.11) 42%,transparent 76%);
+  filter:blur(22px);
+  pointer-events:none;
+}
+html[data-theme="light"] .hero h1{
+  text-shadow:
+    0 0 5px rgba(75,105,160,.25),
+    0 0 15px rgba(90,125,190,.20),
+    0 0 32px rgba(110,145,205,.13)!important;
+}
+html[data-theme="light"] .hero h1::before{
+  background:radial-gradient(ellipse at center,rgba(105,140,205,.18) 0%,rgba(130,155,205,.09) 45%,transparent 76%);
+}
+#grid .thumb,#shortsGrid .thumb{
+  box-shadow:
+    0 0 0 1px rgba(190,210,255,.12),
+    0 0 12px rgba(150,185,255,.24),
+    0 0 28px rgba(125,160,235,.18),
+    0 0 48px rgba(105,140,220,.10)!important;
+}
+html[data-theme="light"] #grid .thumb,
+html[data-theme="light"] #shortsGrid .thumb{
+  box-shadow:
+    0 0 0 1px rgba(100,125,175,.12),
+    0 0 12px rgba(115,150,210,.22),
+    0 0 28px rgba(115,150,210,.15),
+    0 0 48px rgba(115,150,210,.09)!important;
+}
+
 </style>
 </head>
 <body>
